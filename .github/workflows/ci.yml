@@ -27,7 +27,7 @@ jobs:
                 mkdir -p production
                 cd production
                 git clone -b main https://github.com/Phaullo/frontend.git
-            elif [ "${{ github.ref_name }}" = "dev" ]; then
+            elif [ "${{ github.ref_name }}" = "develop" ]; then
                 mkdir -p homolog
                 cd homolog
                 git clone -b develop https://github.com/Phaullo/frontend.git
