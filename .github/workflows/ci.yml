@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Clonar projeto na VPS
+      - name: Deploy na VPS
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.SSH_HOST }}
@@ -21,17 +21,27 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD }}
           port: 22
           script: |
-            cd /var/www/html/
-
             if [ "${{ github.ref_name }}" = "main" ]; then
-                mkdir -p production
-                cd production
-                git clone -b main https://github.com/Phaullo/frontend.git
+                DEPLOY_DIR="/var/www/html/production/frontend"
+                BRANCH="main"
             elif [ "${{ github.ref_name }}" = "develop" ]; then
-                mkdir -p homolog
-                cd homolog
-                git clone -b develop https://github.com/Phaullo/frontend.git
+                DEPLOY_DIR="/var/www/html/homolog/frontend"
+                BRANCH="develop"
             else
                 echo "Branch não permitida!"
                 exit 1
             fi
+
+            mkdir -p "$(dirname "$DEPLOY_DIR")"
+
+            if [ -d "$DEPLOY_DIR/.git" ]; then
+                echo "Atualizando projeto..."
+                cd "$DEPLOY_DIR"
+                git fetch origin "$BRANCH"
+                git reset --hard "origin/$BRANCH"
+            else
+                echo "Clonando projeto..."
+                git clone -b "$BRANCH" https://github.com/Phaullo/frontend.git "$DEPLOY_DIR"
+            fi
+
+            echo "Deploy concluído com sucesso!"
