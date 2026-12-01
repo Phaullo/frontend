@@ -1,9 +1,11 @@
+
 name: Deploy VM
 
 on:
   push:
     branches:
       - main
+      - develop
   workflow_dispatch:
 
 jobs:
@@ -14,7 +16,7 @@ jobs:
       - name: Clonar projeto na VPS
         uses: appleboy/ssh-action@v1
         with:
-          host: ${{ secrets.SSH_HOST }} #
+          host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           password: ${{ secrets.SSH_PASSWORD }}
           port: 22
@@ -22,9 +24,14 @@ jobs:
             cd /var/www/html/
 
             if [ "${{ github.ref_name }}" = "main" ]; then
-                cd production/
-                git clone https://github.com/Phaullo/frontend.git
-            else
-                cd homolog/
+                mkdir -p production
+                cd production
+                git clone -b main https://github.com/Phaullo/frontend.git
+            elif [ "${{ github.ref_name }}" = "dev" ]; then
+                mkdir -p homolog
+                cd homolog
                 git clone -b develop https://github.com/Phaullo/frontend.git
+            else
+                echo "Branch não permitida!"
+                exit 1
             fi
