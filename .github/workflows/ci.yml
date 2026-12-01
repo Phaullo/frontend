@@ -21,4 +21,10 @@ jobs:
           script: |
             cd /var/www/html/
 
-            git clone https://github.com/Phaullo/frontend.git
+            if [ "${{ github.ref_name }}" = "main" ]; then
+                cd production/
+                git clone https://github.com/Phaullo/frontend.git
+            else
+                cd homolog/
+                git clone -b develop https://github.com/Phaullo/frontend.git
+            fi
