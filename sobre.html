@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -60,6 +60,31 @@
             max-width: 700px;
             margin: auto;
         }
+
+
+        h2 {
+            color: #ffeb3b;
+            font-size: 30px;
+            text-shadow: 2px 2px 5px #333;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            aspect-ratio: 16 / 9;
+            margin: 30px auto;
+            border: 5px solid #ffeb3b;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px #222;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
     </style>
 </head>
 
@@ -69,8 +94,7 @@
 
         <h1>Sobre Mim</h1>
 
-        <img src="https://via.placeholder.com/300"
-             alt="Minha foto">
+        <img src="https://via.placeholder.com/300" alt="Minha foto">
 
         <p>
             Olá! Seja bem-vindo à minha página!
@@ -88,6 +112,17 @@
             e meus conhecimentos.
         </p>
 
+
+        <h2>Meu Vídeo Favorito</h2>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/WRlfwBof66s?autoplay=1&mute=1" title="Vídeo do YouTube" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        
         <p>
             Obrigado por visitar minha página!
         </p>
@@ -101,4 +136,5 @@
     </div>
 
 </body>
+
 </html>
